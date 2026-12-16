@@ -18,6 +18,7 @@ WARNING:
     All data in the database will be permanently deleted. 
     Proceed with caution and ensure you have proper backups before running this script.
 */
+
 -- STEP 1: Run while connected to the 'postgres' database
 -- Drop and recreate the 'DataWarehouse' database
 DROP DATABASE IF EXISTS dwh_1 WITH (FORCE); 
