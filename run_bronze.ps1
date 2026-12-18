@@ -1,22 +1,33 @@
 
 # =========================================
-# Workflow Orchestration: 
+# Workflow Orchestration:
 # Execute Bronze Layer Data Load
 # =========================================
 
-# Get project root directory
-$ProjectRoot = $PSScriptRoot
+try {
+    # Get project root directory
+    $ProjectRoot = $PSScriptRoot
 
-# Change working directory to project root
-Set-Location $ProjectRoot
+    # Change working directory to project root
+    Set-Location $ProjectRoot
 
-# Execute PostgreSQL script
-psql -U postgres -d dwh_1 -v ON_ERROR_STOP=1 -f "scripts/bronze/load_bronze.sql"
+    Write-Host "Starting Bronze Layer Data Load..." -ForegroundColor Cyan
 
-# Check execution status
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Bronze loading failed!" -ForegroundColor Red
-    exit $LASTEXITCODE
+    # Execute PostgreSQL script
+    psql -U postgres -d dwh_1 -v ON_ERROR_STOP=1 -f "scripts/bronze/load_bronze.sql"
+
+    # Check PostgreSQL execution status
+    if ($LASTEXITCODE -ne 0) {
+        throw "Bronze loading failed with exit code $LASTEXITCODE"
+    }
+
+    Write-Host "Bronze Loading completed successfully!" -ForegroundColor Green
 }
-
-Write-Host "Bronze loading completed successfully!" -ForegroundColor Green
+catch {
+    Write-Host "Error occurred during Bronze Layer Loading!" -ForegroundColor Red
+    Write-Host "Error Details: $_" -ForegroundColor Red
+    exit 1
+}
+finally {
+    Write-Host "Bronze Layer execution process finished."
+}
