@@ -1,0 +1,5 @@
+# PostgreSQL SQL files
+*.sql linguist-language=PLpgSQL
+
+# PowerShell scripts
+*.ps1 linguist-language=PowerShell
