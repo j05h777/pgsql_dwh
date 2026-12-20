@@ -159,6 +159,8 @@ sales_stage as( -- calculates correct sales
                or sls_sales<=0
                or sls_sales != sls_quantity*clean_sls_price
                then sls_quantity*clean_sls_price 
+            
+            else sls_sales
         end as clean_sls_sales
     from price_stage
 )
