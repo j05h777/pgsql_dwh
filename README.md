@@ -277,6 +277,9 @@ Additional documentation is maintained under the `docs/` directory.
 | Document | Description |
 |---|---|
 | Gold Layer Data Catalog | Gold views, columns, source lineage, relationships and business rules |
+| Data Flow ||
+| Data Integration ||
+| Data Model ||
 
 ## Key Learning Outcomes
 
